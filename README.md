@@ -4,7 +4,9 @@
 
 Master's thesis · Tomas Padegimas · 2026 · [Read the thesis (PDF)](thesis.pdf)
 
-> Churn studies fit a Cox model and assume its two conditions hold. I tested both. One fails clearly, and fixing it changes prediction by almost nothing.
+> **An assumption can fail without hurting prediction and still change how a coefficient reads. Test it and report the size.**
+>
+> Churn studies fit a Cox model and assume its two conditions hold. I tested both: one fails clearly, and fixing it changes prediction by almost nothing.
 
 ## Contribution
 
@@ -56,8 +58,6 @@ The gap between best and worst (0.005) is half the spread between folds (0.010).
 |---|---|---|
 | Linearity | Rejected, p < 10⁻⁸ | AUC +0.002 |
 | Proportional hazards | Not rejected | One effect may reverse over time: hazard ratio 0.89 early, 1.11 late |
-
-**Takeaway:** an assumption can fail without hurting prediction and still change how a coefficient reads. Test it and report the size.
 
 ## Process
 
