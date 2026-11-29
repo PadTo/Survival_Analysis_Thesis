@@ -12,6 +12,34 @@ Master's thesis · Tomas Padegimas · 2026 · [Read the thesis (PDF)](thesis.pdf
 2. **Measure what it buys.** Six models, one change at a time, scored on the same held-out customers.
 3. **Start from raw logs.** Churn and customer segment are built from unlabelled activity logs.
 
+## The two assumptions
+
+The Cox model gives each covariate one number, $\beta$, for its effect on churn risk:
+
+```math
+\lambda(t \mid x) = \lambda_0(t) \exp(x^\top\beta)
+```
+
+| Assumption | Plain meaning | If it fails |
+|---|---|---|
+| **Linearity** | Each extra unit of a covariate changes risk by the same amount everywhere: a straight line. | The effect bends, e.g. strong at low mileage, flat at high mileage. |
+| **Proportional hazards** | The effect is the same on day 50 and on day 500. | The effect drifts over time, and can even reverse. |
+
+## Models
+
+M0 is the standard model. Every other model changes one thing.
+
+| | Model | Changes | Tests |
+|---|---|---|---|
+| **M0** | Cox | Nothing: straight-line, constant effects | Baseline |
+| **M1** | Cox + splines | Effects may bend | Linearity |
+| **M2a** | Cloglog | Time in 14-day steps, no assumption on tied events | Whether ties matter |
+| **M2b** | Cloglog + splines | Effects may bend | Linearity again |
+| **M3** | Cox + time-varying effects | Effects may drift over time | Proportional hazards |
+| **M4** | XGBoost | Assumes neither | Benchmark |
+
+M3 is fitted on the full sample to measure the drift; it is not scored on held-out customers.
+
 ## Result
 
 | Model | | AUC | Calibration slope |
@@ -48,12 +76,6 @@ The gap between best and worst (0.005) is half the spread between folds (0.010).
   &nbsp;&nbsp;
   <img src="figures/linearity_test_design.png" alt="Linearity test design" width="50%">
 </p>
-
-```math
-\text{Cox:}\quad \lambda(t \mid x) = \lambda_0(t) \exp(x^\top\beta)
-\qquad\qquad
-\text{Cloglog:}\quad \log(-\log(1 - h_j)) = \gamma_j + x^\top\beta
-```
 
 ## Performance
 
