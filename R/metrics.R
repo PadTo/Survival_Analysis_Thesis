@@ -2,10 +2,10 @@ suppressPackageStartupMessages({
     library(tidyverse)
 })
 
-final_dir <- file.path(coding_root, "Data", "final")
+final_dir <- file.path(project_root, "data", "final")
 
 # Cox / grouped-cloglog OOF predictions (M0, M1, M2a, M2b) come from
-# survival_testing.R; XGBoost OOF predictions (XGB) come from notebook 07.
+# survival_testing.R; XGBoost OOF predictions (XGB) come from notebook 04.
 # Both files share the same (model, fold, user_id, d, h) schema, so every
 # metric below is computed identically across all five models.
 MODEL_LEVELS <- c("M0", "M1", "M2a", "M2b", "XGB")
@@ -78,7 +78,7 @@ write_csv(summary_table, file.path(final_dir, "metrics_summary.csv"))
 
 # ---- wide side-by-side comparison -----------------------------------
 # One row per metric, one column per model, for a single glance across
-# every model fitted in survival_testing.R plus XGBoost from notebook 07.
+# every model fitted in survival_testing.R plus XGBoost from notebook 04.
 model_comparison <- summary_table |>
     select(model, auc_mean, brier_mean, slope_mean) |>
     pivot_longer(-model, names_to = "metric", values_to = "value") |>
@@ -94,5 +94,5 @@ model_comparison |> print(width = Inf)
 write_csv(model_comparison, file.path(final_dir, "model_comparison.csv"))
 
 # Figures (styled consistently with src/constants/thesis_plotting_style.py)
-# are generated in figure.r, which reads metrics_per_fold.csv / the oof
+# are generated in figure.R, which reads metrics_per_fold.csv / the oof
 # CSVs back in.

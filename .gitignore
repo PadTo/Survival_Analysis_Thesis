@@ -12,7 +12,7 @@ poetry.lock
 pyproject.toml
 
 Output/
-Coding/notebooks/test.ipynb
+notebooks/test.ipynb
 
 **/.ipynb_checkpoints/
 

@@ -1,9 +1,9 @@
 # Results manifest — 56-day left-truncation, entry-time + Cox boundary corrected (2026-09-18/19, v3)
 
-All paths below are relative to `Coding/Data/final/` unless stated otherwise.
+All paths below are relative to `data/final/` unless stated otherwise.
 
 Plain-language write-up of the two bugs (for thesis LLMs):
-`Coding/docs/entry_time_and_cox_baseline.md`.
+`archive/notes/entry_time_and_cox_baseline.md`.
 
 ## v2 correction: immortal-time / entry-point bug (same day)
 
@@ -75,7 +75,7 @@ spline-boundary-knot warnings from R.
 ## 2. Cox / cloglog inference on the full (56-day-truncated) sample
 
 - `coefficients_m0.csv` — M0 hazard ratios per SD, 95% CI, p-values (forest
-  plot data, `Images/10_coefficients_m0.png`).
+  plot data, `figures/coefficients_m0.png`).
 - `m3_time_varying_drift.csv` — linear-in-time `tt()` drift check for the
   3 covariates flagged by the rank-transform PH test.
 - `m3_time_varying_drift_log.csv` — same check, log-in-time functional form
@@ -88,9 +88,9 @@ spline-boundary-knot warnings from R.
 - `xgboost_shap_importance.csv` — mean |SHAP| per feature, sorted descending.
   Top driver: `days_since_last_new_vehicle`, then `vehicle_age_sd_overall`,
   `sd_gap_0_56_days`.
-- Figures: `Output/07_xgboost/01_shap_importance.png` (bar chart) and
-  `Output/07_xgboost/02_shap_summary.png` (beeswarm); mirrored into
-  `Images/16_shap_importance.png` and `Images/17_shap_summary.png`.
+- Figures: `Output/04_xgboost/01_shap_importance.png` (bar chart) and
+  `Output/04_xgboost/02_shap_summary.png` (beeswarm); mirrored into
+  `figures/shap_importance.png` and `figures/shap_summary.png`.
 
 ## 4. Sensitivity check — 28-day intervals, cloglog + restricted cubic splines (M2b)
 
@@ -108,7 +108,7 @@ spline-boundary-knot warnings from R.
 - `ph_zph_smallest_p.csv` — 4 smallest rank-transform covariate p-values.
 - `lrt_linearity.csv` — M0-vs-M1 (Cox) and M2a-vs-M2b (cloglog) LRTs.
 - `m0_m2a_coefficients.csv` / `m0_m2a_agreement.csv` — per-term comparison and
-  summary (correlation, max/mean |rel. diff|) behind `11_tie_agreement.png`.
+  summary (correlation, max/mean |rel. diff|) behind `tie_agreement.png`.
   Note: PH-test and M0/M2a-agreement numbers are essentially unchanged by the
   v2 entry-time fix — expected, since Cox's partial likelihood (and its
   Schoenfeld residuals) is invariant to removing risk-set rows from a window
@@ -118,9 +118,9 @@ spline-boundary-knot warnings from R.
 
 ## 5. Figures (all regenerated under the 56-day threshold)
 
-`Images/09_ph_test_transforms.png`, `10_coefficients_m0.png`,
-`11_tie_agreement.png`, `12_calibration.png`, `13_auc_by_fold.png`,
-`16_shap_importance.png`, `17_shap_summary.png`.
+`figures/ph_test_transforms.png`, `coefficients_m0.png`,
+`tie_agreement.png`, `calibration.png`, `auc_by_fold.png`,
+`shap_importance.png`, `shap_summary.png`.
 
 ## 6. Prior run for reference (28-day threshold, superseded)
 

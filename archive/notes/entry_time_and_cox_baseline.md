@@ -2,7 +2,7 @@
 
 Use this note, not the code comments. Numbers are for the 14-day personal
 frame after 56-day user-span filtering. Code: `src/data_processing.py`
-(entry filter) and `Coding/R/survival_testing.R` (`cox_hazard`).
+(entry filter) and `R/survival_testing.R` (`cox_hazard`).
 
 ---
 
@@ -79,6 +79,6 @@ never used this baseline function.
 
 ## What to cite as current results
 
-Live CSVs in `Coding/Data/final/` after both fixes. Headline OOF means:
+Live CSVs in `data/final/` after both fixes. Headline OOF means:
 M0 0.680, M1 0.682, M2a 0.680, M2b 0.683, XGB 0.673 (AUC); Brier ~0.0215;
-calibration slopes ~0.89–1.00. Full file list: `Coding/Data/final/RESULTS_MANIFEST.md`.
+calibration slopes ~0.89–1.00. Full file list: `archive/notes/RESULTS_MANIFEST.md`.

@@ -2,11 +2,11 @@ suppressPackageStartupMessages({
     library(tidyverse)
 })
 
-fig_dir <- file.path(dirname(coding_root), "Images")
+fig_dir <- file.path(project_root, "figures")
 dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ---- Styling, mirrored from src/constants/thesis_plotting_style.py --
-# Kept as literal hex copies (not read from the .py file) so figure.r has
+# Kept as literal hex copies (not read from the .py file) so figure.R has
 # no Python dependency; if the palette changes there, update it here too.
 
 THESIS_PALETTE <- c(
@@ -106,7 +106,7 @@ model_scale <- function(...) {
 }
 
 # ---- Fig 09: PH test, all four transforms ---------------------------
-# Skip when figure.r is sourced without a live zph object (e.g. metrics-only rerun).
+# Skip when figure.R is sourced without a live zph object (e.g. metrics-only rerun).
 
 if (exists("zph") && exists("coef_tab") && exists("cmp")) {
 
@@ -143,14 +143,14 @@ p09 <- ggplot(zph_df, aes(p, covariate, shape = transform, colour = transform)) 
     labs(x = "p-value", y = NULL, shape = NULL, colour = NULL) +
     base_theme
 
-ggsave(file.path(fig_dir, "09_ph_test_transforms.png"), p09,
+ggsave(file.path(fig_dir, "ph_test_transforms.png"), p09,
     width = 7.4, height = 8.2, dpi = 300
 )
 
 # ---- Fig 10: coefficients, forest plot ------------------------------
 # Colour by direction (crossing 1 = not significant), matching the
 # Personal/highlight "stays longer / leaves sooner" convention used for
-# the counting-process forest plot in notebook 06.
+# the counting-process forest plot in archive/notebooks/06_retention_findings.ipynb.
 
 p10 <- coef_tab |>
     filter(!is.na(hr_sd)) |>
@@ -185,7 +185,7 @@ p10 <- coef_tab |>
     labs(x = "Hazard ratio per one standard deviation (log scale)", y = NULL) +
     base_theme
 
-ggsave(file.path(fig_dir, "10_coefficients_m0.png"), p10,
+ggsave(file.path(fig_dir, "coefficients_m0.png"), p10,
     width = 7.2, height = 8.4, dpi = 300
 )
 
@@ -203,7 +203,7 @@ p11 <- ggplot(cmp, aes(beta_m0, beta_m2a)) +
     ) +
     base_theme
 
-ggsave(file.path(fig_dir, "11_tie_agreement.png"), p11,
+ggsave(file.path(fig_dir, "tie_agreement.png"), p11,
     width = 5.6, height = 5.6, dpi = 300
 )
 
@@ -211,7 +211,7 @@ ggsave(file.path(fig_dir, "11_tie_agreement.png"), p11,
 
 # ---- Fig 12: calibration, all five models ---------------------------
 # oof_predictions.csv (M0/M1/M2a/M2b, from survival_testing.R) and
-# oof_predictions_xgboost.csv (XGB, from notebook 07) share the same
+# oof_predictions_xgboost.csv (XGB, from notebook 04) share the same
 # (model, fold, user_id, d, h) schema, so they combine directly.
 
 oof <- bind_rows(
@@ -238,7 +238,7 @@ p12 <- ggplot(cal_dat, aes(pred, obs, colour = model)) +
     base_theme +
     theme(legend.position = "none")
 
-ggsave(file.path(fig_dir, "12_calibration.png"), p12,
+ggsave(file.path(fig_dir, "calibration.png"), p12,
     width = 7.6, height = 3.5, dpi = 300
 )
 
@@ -258,7 +258,7 @@ p13 <- per_fold |>
     labs(x = "Fold", y = "Out-of-fold AUC") +
     base_theme
 
-ggsave(file.path(fig_dir, "13_auc_by_fold.png"), p13,
+ggsave(file.path(fig_dir, "auc_by_fold.png"), p13,
     width = 6.8, height = 4.4, dpi = 300
 )
 

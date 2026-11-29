@@ -7,21 +7,20 @@ suppressPackageStartupMessages({
   library(splines)
 })
 
-coding_root <- local({
+project_root <- local({
   candidates <- c(
-    file.path(getwd(), "Coding"),
     getwd(),
     dirname(getwd())
   )
   for (candidate in candidates) {
-    if (dir.exists(file.path(candidate, "Data", "final"))) {
+    if (dir.exists(file.path(candidate, "data", "final"))) {
       return(normalizePath(candidate))
     }
   }
-  stop("Could not locate Coding/ with Data/final/")
+  stop("Could not locate data/final/; run from the repository root")
 })
 
-final_dir <- file.path(coding_root, "Data", "final")
+final_dir <- file.path(project_root, "data", "final")
 interval_days <- 28L
 
 features <- read_csv(file.path(

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 ABSOLUTE_PATH = Path(__file__).resolve().parents[2]
-PATH_TO_DATA_FOLDER = ABSOLUTE_PATH / "Data"
+PATH_TO_DATA_FOLDER = ABSOLUTE_PATH / "data"
 PATH_TO_RAW_DATA = PATH_TO_DATA_FOLDER / "raw"
 PATH_TO_INTERIM_DATA = PATH_TO_DATA_FOLDER / "interim"
 PATH_TO_FINAL_DATA = PATH_TO_DATA_FOLDER / "final"
